@@ -16,9 +16,18 @@
 <div class="actions"><a class="button" href="#trailer"><span aria-hidden="true">▶</span> Watch trailer</a><a class="button secondary" href="#gameplay">See gameplay</a></div>
 </div><img src="mascot.webp" fetchpriority="high" alt="The teal SLITHRIX snake curls between glowing purple bricks and gold gems."></section>
 <div class="stats"><div><strong>500</strong>Adventure levels</div><div><strong>10</strong>worlds</div><div><strong>6</strong>bosses</div><div><strong>60</strong>Evolution cards</div></div>
-<section class="block trailer" id="trailer"><div><p class="label">Gameplay trailer · 22 seconds</p><h2>One more <em>turn.</em></h2><p>Keep a long tail for an easier catch or forge a piece now. Turn just before you forge and you can change the shape.</p></div>
-<div><video controls playsinline preload="none" poster="poster.webp" aria-label="SLITHRIX gameplay trailer with music and on-screen text" src="trailer.mp4"> <a href="trailer.mp4">Watch the trailer</a></video>
-<details><summary>Trailer description</summary><p>A snake returns the ball into a wall of bricks. Four tail segments form a piece that completes the level. The map opens onto ten worlds. Six bosses appear, followed by a fight against the Frost King, a timed Blitz run and a look at the Locker. You can play offline on iPhone, iPad and Android. The soundtrack is instrumental.</p></details></div></section>
+<section class="block trailer" id="trailer">
+<div class="movie">
+<video controls playsinline preload="none" poster="board-wide.webp" aria-label="SLITHRIX gameplay trailer" src="trailer.mp4?v=2">
+<track kind="captions" label="English" srclang="en" src="trailer.vtt">
+<a href="trailer.mp4?v=2">Watch the trailer</a>
+</video>
+</div>
+<div class="trailer-info">
+<div><p class="label">Gameplay trailer · 1 minute</p><h2>One more <em>turn.</em></h2></div>
+<div><p>Watch the snake turn its tail into a puzzle piece, clear a row and take on the Architect.</p>
+<details><summary>Trailer description</summary><p>The snake keeps the ball in play and collects gold to grow. Four segments fit the last gap in a row. Blasts clear orange and pink bricks. A pink snake forges two pieces at once. A golden snake breaks the Architect’s armour and defeats the boss. The closing screen reads “SLITHRIX. Play offline on iOS and Android.” The soundtrack includes electronic music and game sounds.</p></details>
+</div></div></section>
 <section class="block" id="gameplay"><p class="label">Inside the game</p><div class="row"><h2>Pick your <em>challenge.</em></h2><div class="controls"><button aria-label="Previous screenshot" id="prev">←</button><button aria-label="Next screenshot" id="next">→</button></div></div>
 <div class="shots" tabindex="0" role="region" aria-label="Gameplay screenshots"><figure><img src="level71.webp" loading="lazy" alt="SLITHRIX — Forge a piece from your tail"><figcaption>Forge a piece from your tail</figcaption></figure>
 <figure><img src="map.webp" loading="lazy" alt="SLITHRIX — Earn three stars on each level"><figcaption>Earn three stars on each level</figcaption></figure>
@@ -33,6 +42,17 @@
 <details><summary>Can I play offline or change phones?</summary><p>Play offline without an account. Progress starts on your device. If cloud backup is available, go to Saves and back up your progress before switching phones. Check both versions before restoring. A backup is manual.</p></details>
 <details><summary>How do I manage my data?</summary><p>Read the <a href="privacy/">privacy policy</a> or <a href="delete-account/">request deletion of your SLITHRIX account and cloud saves</a>.</p></details></div></section>
 <script>
+const movie=document.querySelector('#trailer video');
+const aspect=window.matchMedia('(orientation: portrait) and (max-width: 1024px)');
+function selectCut(){
+  if(movie.played.length||!movie.paused||document.fullscreenElement)return;
+  const portrait=aspect.matches;
+  movie.classList.toggle('portrait',portrait);
+  movie.poster=portrait?'board-tall.webp':'board-wide.webp';
+  movie.src=portrait?'trailer-vertical.mp4?v=2':'trailer.mp4?v=2';
+}
+selectCut();
+aspect.addEventListener('change',selectCut);
 const rail=document.querySelector('.shots'),prev=document.getElementById('prev'),next=document.getElementById('next');
 const update=()=>{prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2};
 for(const [button,sign] of [[prev,-1],[next,1]])button.onclick=()=>rail.scrollBy({left:sign*(rail.children[1].offsetLeft-rail.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
