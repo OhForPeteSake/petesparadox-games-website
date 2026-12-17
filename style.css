@@ -71,3 +71,6 @@
 .support-address a { color:var(--ink); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
 @media(max-width:850px) { .game-hero,.game-about-grid,.support-grid { grid-template-columns:1fr; } .game-art { max-width:600px; } }
 @media(max-width:600px) { .game-hero h1 { font-size:clamp(4rem,17vw,7rem); } }
+
+@media (max-width:480px) { .home-header .game-links { gap:.4rem; } .home-header .game-links a { flex:1 1 auto; gap:.3rem; } }
+@media (min-width:851px) { .games-card:nth-child(3):last-child { grid-column:1/-1; grid-template-columns:min(16%,155px) 1fr; } }
