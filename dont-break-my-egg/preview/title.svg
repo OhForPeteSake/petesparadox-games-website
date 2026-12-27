@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 305">
+<title>Don't Break My Egg!</title>
+<defs>
+ <path id="D" fill-rule="evenodd" d="M1 0 Q65 -8 62 40 Q62 86 0 80Z M23 19V62 Q40 61 39 38 Q39 18 23 19"/>
+ <path id="O" d="M34 -6 C62 -4 88 83 32 82 C-19 82 7 -6 34 -6" />
+ <path id="N" d="M0 80 L2 0 20 -1 42 39 40 0 61 -2 62 79 42 81 20 44 21 80Z"/>
+ <path id="T" d="M0 -1H62V21L43 19 44 79 19 81 20 20 1 22Z"/>
+ <path id="B" fill-rule="evenodd" d="M1 0 Q56 -8 55 18 Q57 32 45 37 Q63 41 59 59 Q57 85 1 80Z M22 15V31 Q45 22 22 15 M22 46V64 Q51 54 22 46"/>
+ <path id="R" fill-rule="evenodd" d="M1 80V0 Q62 -9 58 26 Q57 44 44 47 L64 75 40 83 23 53 24 80Z M23 16V35 Q48 23 23 16"/>
+ <path id="E" d="M1 0H53L51 19 23 18V30L46 29V48L22 47V61L53 59 55 80 0 81Z"/>
+ <path id="A" fill-rule="evenodd" d="M-1 78 L17 0 47 -1 67 78 43 82 41 66H24L21 82Z M32 19L27 48H37Z"/>
+ <path id="K" d="M0 2L22 -1 22 30 40 -4 62 1 40 37 65 76 41 82 23 47 24 80H1Z"/>
+ <path id="M" d="M0 80L2 -1H24L38 35 50 0 72 -1 76 80 53 82 53 44 40 71H32L20 45 21 81Z"/>
+ <path id="Y" d="M-3 2L21 -2 34 31 44 -1 67 1 44 51 46 80 20 81 21 51Z"/>
+ <path id="G" d="M59 9L46 26 Q22 7 22 42 Q21 69 40 61V50H31V35H62L61 73 Q-2 103 0 42 Q-1 -17 59 9Z"/>
+ <g id="top" transform="translate(24 33) scale(.91 1.12)">
+ <use href="#D" transform="rotate(-6 32 40)"/><use href="#O" x="65"/><use href="#N" x="132"/><path d="M197 -8 L213 -5 203 15 194 13Z"/><use href="#T" x="210"/>
+ <use href="#B" transform="translate(296 -3) rotate(-4 30 40)"/><use href="#R" x="361"/><use href="#E" x="428"/><use href="#A" x="486"/><use href="#K" transform="translate(555 1) rotate(7 30 40)"/></g>
+ <g id="bottom" transform="translate(55 142) scale(1.33 1.54)">
+ <use href="#M" transform="rotate(-6 38 40)"/><use href="#Y" x="81"/><use href="#E" transform="translate(167 0) rotate(-3 27 40)"/><use href="#G" x="226"/><use href="#G" transform="translate(294 -3) rotate(5 32 40)"/><path d="M365 -5 L398 -3 389 50 368 49Z M392 69 A14 14 0 1 0 364 69 A14 14 0 1 0 392 69"/>
+ </g>
+ <g id="both"><use href="#top"/><use href="#bottom"/></g>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <use href="#both" stroke="#302739" stroke-width="14" y="12"/><use href="#both" stroke="#302739" stroke-width="14"/>
+ <use href="#both" fill="#b85b30" stroke="#302739" stroke-width="5" y="7"/>
+ <use href="#top" fill="#ffd93d"/><use href="#bottom" fill="#fff5da"/>
+ <use href="#O" transform="translate(83 33) scale(.91 1.12)" fill="#fff9de"/>
+ <path d="M110 27 L119 51 109 52 117 75 101 49 111 47 104 29M465 142L451 164 464 164 446 192 473 160 458 160 472 141" fill="#302739"/>
+ <path d="M19 157L34 168M9 200L27 198M582 254L601 267M598 225L620 226" stroke="#302739" stroke-width="10"/>
+</g></svg>

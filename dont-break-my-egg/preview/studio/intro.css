@@ -1,0 +1,20 @@
+.studio-splash{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;transition:opacity .5s ease,visibility .5s ease}
+.studio-splash.hidden-intro{opacity:0;visibility:hidden;pointer-events:none}
+.studio-splash picture,.studio-splash-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.studio-splash-art{object-fit:contain;animation:pp-intro-reveal 2.6s cubic-bezier(.2,.8,.2,1) both}
+.studio-splash-glow{position:absolute;width:35vmin;height:35vmin;border-radius:50%;background:radial-gradient(circle,#13f50025,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:pp-intro-pulse 2.4s ease-in-out both}
+.studio-splash-progress{position:absolute;bottom:max(7%,env(safe-area-inset-bottom));width:min(180px,45vw);height:3px;background:#ffffff30;border-radius:5px;overflow:hidden}
+.studio-splash-progress span{display:block;height:100%;width:100%;background:var(--pp-green,#13f500);transform:scaleX(0);transform-origin:left;animation:pp-progress 2.65s linear both}
+.skip-splash{position:absolute;right:24px;top:max(24px,env(safe-area-inset-top));color:#fff9;background:#ffffff14;border:1px solid #ffffff40;padding:10px 14px;border-radius:12px;cursor:pointer;font:600 .6875rem system-ui;letter-spacing:.1em}
+@keyframes pp-intro-reveal{0%{opacity:0;transform:scale(.94);filter:blur(12px)}35%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1.025)}}
+@keyframes pp-intro-pulse{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:1;transform:scale(1.4)}}
+@keyframes pp-progress{to{transform:scaleX(1)}}
+
+@media(prefers-reduced-motion:reduce){.studio-splash-art,.studio-splash-glow,.studio-splash-progress span{animation:none!important}}
+.studio-splash.reduce-motion .studio-splash-art,.studio-splash.reduce-motion .studio-splash-glow,.studio-splash.reduce-motion .studio-splash-progress span{animation:none!important}
+.skip-splash{min-width:44px;min-height:44px}
+.canvas-intro picture,.canvas-intro .studio-splash-glow,.canvas-intro .studio-splash-progress{visibility:hidden}
+.studio-splash-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.canvas-intro .skip-splash{z-index:1}
+.studio-splash.reduce-motion .studio-splash-progress span{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.studio-splash-progress span{transform:scaleX(1)}}
