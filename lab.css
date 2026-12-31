@@ -7,3 +7,5 @@
 @media(max-width:380px){.portal-grid{grid-template-columns:1fr}.portal-title{font-size:2.2rem}.portal-art{height:160px}.hero-actions .button{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 .portal.pizza .portal-art img{object-fit:contain;box-shadow:none;width:155px;height:auto}
+
+.portal.whey{--accent:#ffdc37;--card:#252163;grid-column:1/-1}.portal.whey img{border-radius:24%}@media(min-width:701px){.portal.whey{display:grid;grid-template-columns:26% 1fr 26%;align-items:center;column-gap:1rem}.whey .portal-art{grid-column:1;grid-row:1/4;height:190px}.whey .portal-title{grid-column:2;min-height:0}.whey .portal-title br{display:none}.whey .portal-title em{margin-left:.22em}.whey .portal-desc{grid-column:2;min-height:0}.whey .portal-cta{grid-column:3;grid-row:1/4;margin:0}}
